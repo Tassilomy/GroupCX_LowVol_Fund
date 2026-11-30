@@ -3,7 +3,8 @@
 **Group CX · 2270 Financial Modeling · Nova SBE**
 Florian Bernleithner, Timea Lopusanová, Jan Miskiewicz, Tassilo von Mylius, Klaus Oberrauch, Emma Sharifian
 
-**Live app:** `[STREAMLIT URL]`
+**Live app:** [https://groupcx-lowvol.streamlit.app/](https://groupcx-lowvol.streamlit.app/)  
+**Repository:** [https://github.com/Tassilomy/GroupCX_LowVol_Fund](https://github.com/Tassilomy/GroupCX_LowVol_Fund)
 
 An interactive Streamlit app for our fund prospectus. Every December the strategy buys the **20
 lowest-volatility stocks of the MSCI World** (volatility of monthly USD returns over the last 60 months),
