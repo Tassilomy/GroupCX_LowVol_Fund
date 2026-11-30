@@ -1,0 +1,3 @@
+# only needed to rebuild the data snapshot (python data/build_data.py)
+-r requirements.txt
+yfinance==1.8.0
