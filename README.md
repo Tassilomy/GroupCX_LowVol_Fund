@@ -144,7 +144,5 @@ benchmarks with fees, and assumed costs and fees.
 
 ## AI disclosure
 
-The app, `strategy.py`, `data/build_data.py`, the tests and this README were built with AI coding assistance
-(Claude Code), following the instructions in `CLAUDE.md`. The strategy logic and the metric formulas were taken
-from our own notebook and not changed by the AI. We checked the outputs with the automated tests above and by
-comparing the app's numbers with the notebook and the prospectus.
+The app, `strategy.py`, `data/build_data.py`and tests were built with AI coding assistance
+(Claude Code). The strategy logic and the metric formulas were taken from our own notebook and not changed by the AI. We checked the outputs with the automated tests above and by comparing the app's numbers with the notebook and the prospectus.
