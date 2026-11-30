@@ -219,17 +219,26 @@ st.dataframe(hold, hide_index=True, use_container_width=True, height=min(38 + 35
 st.caption(f'{len(hold)} stocks, selected at the December {year - 1} close. '
            f'{out["n_stocks_held"]} different stocks held over the whole backtest.')
 
-mix = out['sectors']
-palette = [NAVY, '#E07A1F', '#7D8FB3', '#5B8C5A', '#C9D2E3', '#B23A48', '#8C6D46', '#F2B279',
-           '#4A5D8A', '#A9A9A9', '#6BAED6']
+# same style as prospectus Exhibit 3: the four largest sectors (by average weight) in navy shades,
+# the rest grouped; hovering over "Other sectors" lists what it contains
+mix = out['sectors']                                   # sorted by average weight, largest first
+big, small = mix.index[:4], mix.index[4:]
+other = mix.loc[small].sum()
+other_text = [', '.join(f'{s} {mix.loc[s, y]:.1f}%' for s in small if mix.loc[s, y] > 0) or '–'
+              for y in mix.columns]
+years_x = mix.columns.astype(str)
 fig = go.Figure()
-for i, sector in enumerate(mix.index):
-    fig.add_trace(go.Bar(x=mix.columns.astype(str), y=mix.loc[sector], name=sector,
-                         marker_color=palette[i % len(palette)], hovertemplate=sector + ': %{y:.1f}%'))
-fig.update_layout(barmode='stack', height=420, margin=dict(l=10, r=10, t=30, b=10),
+for sector, color in zip(big, [NAVY, '#4A5D8A', MID, LIGHT]):
+    fig.add_trace(go.Bar(x=years_x, y=mix.loc[sector], name=sector, marker_color=color,
+                         marker_line=dict(color=NAVY, width=0.5), hovertemplate=sector + ': %{y:.1f}%<extra></extra>'))
+fig.add_trace(go.Bar(x=years_x, y=other, name='Other sectors', marker_color='#F2F2F2',
+                     marker_line=dict(color=NAVY, width=0.5), customdata=other_text,
+                     hovertemplate='Other sectors: %{y:.1f}%<br>%{customdata}<extra></extra>'))
+fig.update_layout(barmode='stack', bargap=0.3, height=420, margin=dict(l=10, r=10, t=30, b=10),
                   title=dict(text='Sector mix by year held (%)', font=dict(size=14)),
-                  yaxis=dict(range=[0, 100], title='Share of portfolio (%)'),
-                  legend=dict(orientation='h', y=-0.12), plot_bgcolor='white')
+                  yaxis=dict(range=[0, 100], title='Share of portfolio (%)', gridcolor='gainsboro'),
+                  xaxis=dict(type='category'),
+                  legend=dict(orientation='h', y=-0.12, traceorder='normal'), plot_bgcolor='white')
 st.plotly_chart(fig, use_container_width=True)
 
 
